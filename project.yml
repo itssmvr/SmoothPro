@@ -1,0 +1,30 @@
+name: SmoothClip
+options:
+  deploymentTarget: {iOS: "26.0"}
+packages:
+  VLCKitSPM:
+    url: https://github.com/tylerjonesio/vlckit-spm
+    from: 3.6.0
+  FFmpeg:
+    url: https://github.com/thalesfp/ffmpegkit-apple
+    exactVersion: 9.0.3
+targets:
+  SmoothClip:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: VLCKitSPM
+        product: VLCKitSPM
+      - package: FFmpeg
+        product: FFmpegKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.smoothclip
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSPhotoLibraryAddUsageDescription: To save your converted videos
